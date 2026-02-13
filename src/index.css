@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Theme: 'Nocturnal Catharsis'. The design mimics the intimacy of a 3 AM writing session in a smoke-filled room. It balances the 'stoned' haze with the sharp clarity of emotional vulnerability.
+   - Visual Style: Atmospheric Minimalism. Uses deep shadows, subtle gradients, and soft blurs (Glassmorphism 2.0) to create a sense of depth and layered thoughts.
+   - Layout: Centered container for poetry to maximize focus and minimize distractions, utilizing 'White Space' as 'Breathing Room'.
+
+2. TYPOGRAPHY:
+   - Serif (Crimson Pro): The emotional heart of the site. Used for poem bodies and titles to convey vulnerability and a literary, introspective feel.
+   - Sans (Plus Jakarta Sans): Used for UI elements and navigation to maintain modern readability and a clean structure.
+   - Mono (JetBrains Mono): Used for timestamps, metadata, and 'unsolicited thoughts' to give a raw, typewriter-like or digital-journal aesthetic.
+
+3. COLOR SYSTEM:
+   - Primary Palette: A smoky, desaturated 'Haze Teal' (Hue 190) represents the smoke, while 'Muted Wine' (Hue 20) represents the raw emotional destructive elements.
+   - Mapping: --primary is the hazy accent, while --secondary provides a subtle 'ghostly' contrast for cards.
+   - Semantics: Success and Warning are heavily desaturated to avoid breaking the moody atmosphere.
+
+4. USAGE GUIDE:
+   - Backdrop Effects: Use `backdrop-blur-xl` and `bg-background/60` on navigation and cards to simulate layers of smoke.
+   - Poetry Display: Implement wide line-height (leading-relaxed) and tracking-tight for the Crimson Pro font to enhance the reading experience.
+   - Interactions: Transitions should be slow (300ms-500ms) to match the 'stoned' pacing of the content.
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Plus Jakarta Sans, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.01 40);
+  --foreground: oklch(0.25 0.02 250);
+  --card: oklch(0.96 0.01 40);
+  --card-foreground: oklch(0.25 0.02 250);
+  --popover: oklch(0.98 0.01 40);
+  --popover-foreground: oklch(0.25 0.02 250);
+  --primary: oklch(0.45 0.05 190);
+  --primary-foreground: oklch(0.98 0.01 40);
+  --secondary: oklch(0.92 0.02 190);
+  --secondary-foreground: oklch(0.3 0.03 190);
+  --muted: oklch(0.92 0.01 40);
+  --muted-foreground: oklch(0.5 0.02 250);
+  --accent: oklch(0.92 0.02 190);
+  --accent-foreground: oklch(0.3 0.03 190);
+  --destructive: oklch(0.55 0.12 25);
+  --destructive-foreground: oklch(0.98 0.01 40);
+  --border: oklch(0.88 0.02 250);
+  --input: oklch(0.88 0.02 250);
+  --ring: oklch(0.45 0.05 190);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.6 0.1 190);
+  --chart-2: oklch(0.5 0.1 160);
+  --chart-3: oklch(0.4 0.1 220);
+  --chart-4: oklch(0.7 0.1 40);
+  --chart-5: oklch(0.6 0.1 20);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.96 0.01 40);
+  --sidebar-foreground: oklch(0.3 0.02 250);
+  --sidebar-primary: oklch(0.45 0.05 190);
+  --sidebar-primary-foreground: oklch(0.98 0.01 40);
+  --sidebar-accent: oklch(0.92 0.02 190);
+  --sidebar-accent-foreground: oklch(0.3 0.03 190);
+  --sidebar-border: oklch(0.9 0.02 250);
+  --sidebar-ring: oklch(0.45 0.05 190);
+}
+
+.dark {
+  --background: oklch(0.14 0.02 250);
+  --foreground: oklch(0.92 0.01 250);
+  --card: oklch(0.18 0.02 250);
+  --card-foreground: oklch(0.92 0.01 250);
+  --popover: oklch(0.14 0.02 250);
+  --popover-foreground: oklch(0.92 0.01 250);
+  --primary: oklch(0.7 0.06 190);
+  --primary-foreground: oklch(0.14 0.02 250);
+  --secondary: oklch(0.22 0.03 190);
+  --secondary-foreground: oklch(0.85 0.03 190);
+  --muted: oklch(0.22 0.02 250);
+  --muted-foreground: oklch(0.65 0.02 250);
+  --accent: oklch(0.22 0.03 190);
+  --accent-foreground: oklch(0.85 0.03 190);
+  --destructive: oklch(0.45 0.12 25);
+  --destructive-foreground: oklch(0.95 0.02 25);
+  --border: oklch(0.25 0.02 250);
+  --input: oklch(0.25 0.02 250);
+  --ring: oklch(0.7 0.06 190);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.7 0.1 190);
+  --chart-2: oklch(0.6 0.1 160);
+  --chart-3: oklch(0.5 0.1 220);
+  --chart-4: oklch(0.8 0.1 40);
+  --chart-5: oklch(0.7 0.1 20);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.16 0.02 250);
+  --sidebar-foreground: oklch(0.85 0.02 250);
+  --sidebar-primary: oklch(0.7 0.06 190);
+  --sidebar-primary-foreground: oklch(0.14 0.02 250);
+  --sidebar-accent: oklch(0.22 0.03 190);
+  --sidebar-accent-foreground: oklch(0.85 0.03 190);
+  --sidebar-border: oklch(0.25 0.02 250);
+  --sidebar-ring: oklch(0.7 0.06 190);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
